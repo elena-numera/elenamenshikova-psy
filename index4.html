@@ -414,7 +414,6 @@
   .form-ok .ok-title::before{content:"✓";color:var(--mint);margin-right:10px}
   .form-ok .ok-retry{display:inline-block;margin:4px 0 2px;padding:10px 20px;border:1px solid var(--mint-dim);border-radius:999px;color:var(--mint);text-decoration:none;font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-family:var(--f-mono)}
   .form-ok .ok-retry:hover,.form-ok .ok-retry:focus-visible{background:rgba(178,229,176,.08);border-color:var(--mint-line)}
-  .form-ok .ok-note{margin-top:10px;font-size:12px;color:var(--ink-45)}
 
   /* ---------- footer ---------- */
   .ftr{border-top:1px solid var(--line-soft);padding:56px 0 44px}
@@ -1421,19 +1420,13 @@
       "Услуга: " + serviceSel.value + "\n" +
       (inQ.value.trim() ? "Вопрос: " + inQ.value.trim() : "Вопрос: —");
 
-    function esc(s){
-      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    }
-
     function done(url){
       okBox.innerHTML =
-        "<div class='ok-title'>Спасибо, " + esc(inName.value.trim()) + "! Заявка готова</div>" +
-        "<p>" + (url
-          ? "Чат в Telegram уже открыт — текст заявки вставлен в поле ввода. Нажмите «Отправить», и я сразу её получу."
-          : "Откройте <a href='https://t.me/LenaMenshikova17' target='_blank' rel='noopener'>чат в Telegram</a> и вставьте текст заявки — он скопирован в буфер обмена.") +
-        " Отвечу вам лично.</p>" +
-        (url ? "<a class='ok-retry' href='" + url + "' target='_blank' rel='noopener'>Открыть чат ещё раз</a>" : "") +
-        "<p class='ok-note'>Если поле вдруг оказалось пустым — текст заявки скопирован в буфер обмена, вставьте его (Ctrl+V).</p>";
+        "<div class='ok-title'>Спасибо! Заявка отправлена</div>" +
+        (url
+          ? "<p>Осталось нажать «Отправить» в открывшемся чате Telegram — и я отвечу вам лично.</p>" +
+            "<a class='ok-retry' href='" + url + "' target='_blank' rel='noopener'>Открыть чат ещё раз</a>"
+          : "<p>Откройте <a href='https://t.me/LenaMenshikova17' target='_blank' rel='noopener'>чат в Telegram</a> и отправьте заявку — я отвечу вам лично.</p>");
       okBox.classList.add("show");
       okBox.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"nearest"});
     }
