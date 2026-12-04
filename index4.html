@@ -414,6 +414,11 @@
   .ftr-legal a{color:var(--ink-45);font-size:12.5px;transition:color .2s}
   .ftr-legal a:hover{color:var(--mint)}
   .ftr-rekv{color:var(--ink-45);font-size:12px;opacity:.8}
+  .cookie-bar{position:fixed;left:14px;right:14px;bottom:14px;z-index:70;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:14px 18px;font-size:13.5px;color:var(--ink-45);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+  .cookie-bar[hidden]{display:none}
+  .cookie-bar a{color:var(--mint)}
+  .cookie-ok{background:none;border:1px solid var(--mint);color:var(--mint);border-radius:10px;padding:8px 18px;font-family:inherit;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s}
+  .cookie-ok:hover{opacity:.8}
 </style>
 </head>
 <body>
@@ -702,7 +707,7 @@
             <span class="acc-right"><span class="acc-price-h">4 000 ₽</span><span class="acc-icon" aria-hidden="true"></span></span>
           </button>
           <div class="acc-body"><div class="acc-body-in"><div class="acc-body-c">
-            <p>Где утекают ваша энергия и деньги — и как их вернуть. Короткий разбор с конкретными выводами.</p>
+            <p>Экспресс-диагностика 5 сфер: личность, духовность, реализация, отношения, здоровье.</p>
             <button class="btn btn-s fmt-pay" data-service="Личный код успеха — 4 000 ₽">Оплатить</button>
           </div></div></div>
         </div>
@@ -831,7 +836,7 @@
       <div class="apply-left">
         <span class="kicker">Запись</span>
         <h2>Начните с одного вопроса.</h2>
-        <p class="lead">Напишите, что в жизни повторяется, — отвечу, чем поможет разбор, и подтвердим состав и стоимость. Без обязательств.</p>
+        <p class="lead">Напишите, что в жизни хочется изменить, — отвечу, чем поможет разбор, и подтвердим состав и стоимость. Без обязательств.</p>
         <div class="apply-msgr">
           <a class="apply-tg" href="https://t.me/LenaMenshikova17" target="_blank" rel="noopener">Написать в Telegram</a>
           <!-- MAX: href-заглушка, заменить на реальную ссылку (max.ru/имя) перед выкладкой -->
@@ -899,9 +904,11 @@
         <span>ЕЛЕНА МЕНЬШИКОВА · ЦИФРОВОЙ ПСИХОЛОГ</span>
       </div>
       <div class="ftr-links">
+        <a href="#about">Обо мне</a>
+        <a href="#method">Метод</a>
+        <a href="#formats">Форматы разборов</a>
+        <a href="#apply">Контакты</a>
         <a href="https://t.me/LenaMenshikova17" target="_blank" rel="noopener">Telegram</a>
-        <a href="#formats">Форматы</a>
-        <a href="#faq">Вопросы</a>
         <a class="btn btn-s" href="#top">Наверх</a>
       </div>
     </div>
@@ -915,6 +922,11 @@
     </div>
   </div>
 </footer>
+
+<div class="cookie-bar" id="cookieBar" hidden>
+  <span>На сайте используются файлы cookie. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее — <a href="legal/privacy.html" target="_blank" rel="noopener">в Политике обработки персональных данных</a>.</span>
+  <button type="button" class="cookie-ok" id="cookieOk">Понятно</button>
+</div>
 
 <script>
 (function(){
@@ -1109,12 +1121,12 @@
     { q:"Хочу лучше понимать своего ребёнка",
       name:"Детская матрица · 5 000 ₽",
       text:"Особенности характера, таланты, чувствительные зоны и подходящий язык поддержки." },
-    { q:"Копаю себя, но не знаю, верно ли иду",
+    { q:"Я живу не свою жизнь",
       name:"Полный разбор пяти сфер · 8 000 ₽",
-      text:"Вся карта целиком: пять сфер и миссия в центре. Снимает вопрос «верно ли иду» — показывает картину и точку сборки. В месяц — 2 места." },
-    { q:"Где утекают энергия и деньги",
+      text:"Этот разбор — карта вашей жизни целиком: пять сфер, их связи и корень, из которого растёт ощущение «не моя жизнь». Вы увидите, где живёте по чужому сценарию, какая сфера блокирует ваш потенциал и с чего начать возвращение к себе. На выходе — не советы, а стратегия на годы и разрешение наконец выбрать себя." },
+    { q:"Нет удовлетворения / выгорание",
       name:"Личный код успеха · 4 000 ₽",
-      text:"Короткий разбор с конкретными выводами: где расход и как вернуть ресурс." }
+      text:"Экспресс-диагностика 5 сфер: личность, духовность, реализация, отношения, здоровье." }
   ];
   var chipsBox = document.getElementById("painChips");
   var pPanel = document.getElementById("painPanel");
@@ -1411,6 +1423,17 @@
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(openTg, fallbackCopy);
     } else { fallbackCopy(); }
+  });
+
+  /* cookie banner */
+  var cBar = document.getElementById("cookieBar");
+  var cOk = document.getElementById("cookieOk");
+  var cSeen = false;
+  try { cSeen = !!localStorage.getItem("cookieOk"); } catch(e) {}
+  if (!cSeen) cBar.hidden = false;
+  cOk.addEventListener("click", function(){
+    cBar.hidden = true;
+    try { localStorage.setItem("cookieOk", "1"); } catch(e) {}
   });
 })();
 </script>
