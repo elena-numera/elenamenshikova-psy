@@ -313,35 +313,42 @@
   .how-row p{color:var(--ink-72);font-size:15px;line-height:1.55;max-width:600px}
 
   /* ---------- reviews ---------- */
-  .rev-grid{display:grid;grid-template-columns:1fr;gap:20px}
-  @media(min-width:700px){.rev-grid{grid-template-columns:repeat(3,1fr)}}
-  .rev-card{
-    background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;
-    padding:32px 28px;display:flex;flex-direction:column;
+  .rev-shell{position:relative}
+  .rev-track{
+    display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-left:24px;scroll-padding-right:24px;
+    margin:0 -24px;padding:4px 24px 20px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
-  .rev-card .q{font-size:15.5px;line-height:1.62;color:var(--ink);flex-grow:1;margin-bottom:28px}
-  .rev-card .q::before{content:"«"}
-  .rev-card .q::after{content:"»"}
-  .rev-who{display:flex;align-items:center;gap:14px;border-top:1px dashed rgba(178,229,176,.22);padding-top:24px}
+  .rev-track::-webkit-scrollbar{display:none}
+  .rev-card{
+    flex:0 0 300px;scroll-snap-align:start;aspect-ratio:1120/1258;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;
+    padding:16px 16px 14px;display:flex;flex-direction:column;
+  }
+  .rev-card img{flex:1;min-height:0;width:100%;object-fit:contain;display:block}
+  .rev-who{display:flex;align-items:center;gap:12px;border-top:1px dashed rgba(178,229,176,.22);padding-top:13px;margin-top:13px}
   .rev-ph{
-    width:48px;height:48px;border-radius:50%;flex-shrink:0;
+    width:44px;height:44px;border-radius:50%;flex-shrink:0;
     border:1px dashed rgba(169,133,92,.55);
     display:flex;align-items:center;justify-content:center;
   }
-  .rev-ph svg{width:22px;height:22px;stroke:var(--bronze);fill:none;stroke-width:1;opacity:.8}
+  .rev-ph svg{width:20px;height:20px;stroke:var(--bronze);fill:none;stroke-width:1;opacity:.8}
   .rev-who .nm{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-  .rev-who .rl{font-size:12.5px;color:var(--ink-45);margin-top:4px}
-  .rev-note{margin-top:36px;font-size:14px;color:var(--ink-45);max-width:640px;line-height:1.6}
-  @media(max-width:699px){
-    .rev-grid{
-      display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;
-      scroll-snap-type:x mandatory;scroll-padding-left:24px;scroll-padding-right:24px;
-      margin:0 -24px;padding:4px 24px 20px;
-      scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    }
-    .rev-grid::-webkit-scrollbar{display:none}
-    .rev-card{flex:0 0 84%;scroll-snap-align:start;padding:26px 22px}
+  .rev-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line-soft);background:var(--panel);color:var(--ink);
+    cursor:pointer;display:none;align-items:center;justify-content:center;
+    font-size:18px;line-height:1;z-index:2;transition:border-color .2s,opacity .2s;
   }
+  .rev-btn:hover{border-color:rgba(178,229,176,.5)}
+  .rev-btn:disabled{opacity:.35;cursor:default}
+  .rev-btn.prev{left:-10px}
+  .rev-btn.next{right:-10px}
+  @media(min-width:700px){.rev-btn{display:flex}}
+  @media(max-width:699px){.rev-card{flex:0 0 84%}}
+  .rev-note{margin-top:10px;font-size:14px;color:var(--ink-45);max-width:640px;line-height:1.6}
 
   /* ---------- star section: crisp star + drifting dust ---------- */
   .starsec{position:relative;border-top:1px solid var(--line-soft);height:min(88vh,720px);overflow:hidden;display:grid;place-items:center}
@@ -386,7 +393,14 @@
   .apply-in{display:grid;grid-template-columns:1fr;gap:56px}
   @media(min-width:900px){.apply-in{grid-template-columns:1fr 440px;gap:80px;align-items:start}}
   .apply-left .lead{max-width:480px;margin-bottom:32px}
-  .apply-tg{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
+  .apply-tg{
+    font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:15px 30px;border-radius:999px;
+    background:var(--mint);color:var(--bg);border:1px solid var(--mint);
+    transition:filter .2s;
+  }
+  .apply-tg:hover{filter:brightness(1.07)}
   .apply-tg::after{content:"↗";font-size:13px}
   .apply-msgr{display:flex;gap:28px;flex-wrap:wrap}
   .form-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:36px 30px}
@@ -656,41 +670,36 @@
         <span class="kicker">Отзывы</span>
         <h2>Что говорят клиенты</h2>
       </div>
-      <div class="rev-grid">
-        <article class="rev-card">
-          <p class="q">Я не ожидала такого объёма информации, и всё прям про меня, как оно есть. Есть рекомендации, как сделать проработку. Это был золотой пинок.</p>
-          <div class="rev-who">
-            <span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span>
-            <div>
-              <div class="nm">Анастасия</div>
-              <div class="rl">полный разбор личности</div>
-            </div>
-          </div>
-        </article>
-        <article class="rev-card">
-          <p class="q">Такие разборы невероятно полезны! Это настоящий путеводитель по жизненному пути. Ещё не раз всё буду перечитывать.</p>
-          <div class="rev-who">
-            <span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span>
-            <div>
-              <div class="nm">Наталья</div>
-              <div class="rl">полный разбор</div>
-            </div>
-          </div>
-        </article>
-        <article class="rev-card">
-          <p class="q">Теперь я понимаю, почему у меня в жизни происходили определённые ситуации. Теперь всё ясно, почему я была не замужем.</p>
-          <div class="rev-who">
-            <span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span>
-            <div>
-              <div class="nm">Ольга</div>
-              <div class="rl">разбор отношений</div>
-            </div>
-          </div>
-        </article>
+      <div class="rev-shell">
+        <button class="rev-btn prev" id="revPrev" aria-label="Предыдущие отзывы">←</button>
+        <button class="rev-btn next" id="revNext" aria-label="Следующие отзывы">→</button>
+        <div class="rev-track" id="revTrack">
+          <article class="rev-card"><img src="assets/reviews/r1.jpg" alt="Отзыв Юлии: спасибо за разбор, многие моменты откликнулись, буду перечитывать" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Юлия</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r2.jpg" alt="Отзыв Ксении: благодаря разбору втянулась в спорт, многое откликается" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Ксения</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r3.jpg" alt="Отзыв Екатерины: благодарю за прекрасный вечер, участвую в такой практике впервые" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Екатерина</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r4.jpg" alt="Отзыв Анастасии: зарядила карту желаний, слова вызывали эмоции" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Анастасия</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r5.jpg" alt="Отзыв Анжелы: знания о себе дают возможность найти гармонию" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Анжела</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r6.jpg" alt="Отзыв Анастасии: такие разборы невероятно полезны, настоящий путеводитель по жизненному пути" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Анастасия</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r7.jpg" alt="Отзыв Натальи: вижу свои черты по минусу, поняла, что надо маму принять, жду следующую сферу" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Наталья</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r8.jpg" alt="Отзыв Ольги о разборе личности: не ожидала такого объёма информации, это был золотой пинок" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Ольга</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r9.jpg" alt="Отзыв Ксении: целая энциклопедия меня, буду перечитывать внимательно" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Ксения</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r10.jpg" alt="Отзыв Елены о карте желаний: составляется с применением расчётов по нумерологии" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Елена</div></div></article>
+          <article class="rev-card"><img src="assets/reviews/r11.jpg" alt="Отзыв Анастасии о вечере: подготовка изумительная, каждой давала персональные рекомендации" loading="lazy"><div class="rev-who"><span class="rev-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><div class="nm">Анастасия</div></div></article>
+        </div>
       </div>
-      <p class="rev-note">Цитаты — из реальных сообщений клиентов, публикуются с их слов и с их согласия.</p>
+      <p class="rev-note">Скриншоты реальных сообщений клиентов, публикуются с их согласия.</p>
     </div>
   </section>
+
+  <script>(function(){
+    var t=document.getElementById("revTrack");if(!t)return;
+    var p=document.getElementById("revPrev"),nx=document.getElementById("revNext");
+    function step(){var c=t.querySelector(".rev-card");return c?c.getBoundingClientRect().width+18:300}
+    p.addEventListener("click",function(){t.scrollBy({left:-step(),behavior:"smooth"})});
+    nx.addEventListener("click",function(){t.scrollBy({left:step(),behavior:"smooth"})});
+    function upd(){var max=t.scrollWidth-t.clientWidth-1;p.disabled=t.scrollLeft<=0;nx.disabled=t.scrollLeft>=max}
+    t.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();
+  })();</script>
 
   <!-- STAR -->
   <section class="starsec" id="star" aria-label="Карта пяти сфер — звезда из частиц">
@@ -879,9 +888,9 @@
         <h2>Начните с одного вопроса.</h2>
         <p class="lead">Напишите, что в жизни хочется изменить, — отвечу, чем поможет разбор, и подтвердим состав и стоимость. Без обязательств.</p>
         <div class="apply-msgr">
-          <a class="apply-tg" href="https://t.me/LenaMenshikova17" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="apply-tg" href="https://t.me/LenaMenshikova17" target="_blank" rel="noopener"><span>Написать в Telegram</span></a>
           <!-- MAX: href-заглушка, заменить на реальную ссылку (max.ru/имя) перед выкладкой -->
-          <a class="apply-tg" href="#" data-max-placeholder>Написать в MAX</a>
+          <a class="apply-tg" href="#" data-max-placeholder><span>Написать в MAX</span></a>
         </div>
       </div>
       <form class="form-card" id="applyForm" novalidate>
